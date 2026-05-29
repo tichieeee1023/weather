@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's weather API</title>
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbit&display=swap" rel="stylesheet">
+
+    <style>
+
+         body {
+            font-family: "Orbit", sans-serif;
+            background-image: linear-gradient(25deg, #252b38, #2d4a6d, #2a6ba7, #008fe5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            gap: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap; 
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-container button {
+            background-color: #edeff1;   
+            border: none; 
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem; 
+            font-weight: 600;
+            color: #677383; 
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-container button:hover {
+            background-color: #3182ce;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.2); 
+        }
+
+        .weather-card {
+            width: 350px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            text-align: center;     
+        }
+
+        .weather-card:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+        }
+
+        h3 {
+            margin: 0 0 10px 0;
+            color: #929292;
+            font-size: 1.0rem;
+        }
+
+        #city-title {
+            margin: 0 0 10px 0;
+            color: #333333;
+            font-size: 2.0rem;
+        }
+
+        .weather-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+       #con {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.15));
+            animation: weatherAni 2s ease-in-out infinite alternate; 
+            will-change: transform;
+        }
+
+        #dis {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+
+        .weatherBox{
+            border: 1px dotted #a1a0a0;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+            #wind, #feels, #humidity {
+            font-size: 1.0rem;
+            color: #2f3031;
+            margin-top: 5px;
+            gap: 5px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #status {
+            font-size: 1.1rem;
+            color: #7d7e81;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        #maxmin {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        #maxmin > div {
+            flex: 1;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        #maxmin > #max-temp {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+
+        #maxmin > #min-temp {
+            background-color: #e0f2fe;
+            color: #0284c7;
+        }
+
+@keyframes weatherAni {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-7px);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+   <div class="weather-card">
+        <h3>Today's weather</h3>
+        <h2 id="city-title">도시이름</h2>
+        <div id="status">맑음</div>
+        <img id="con" src="" alt="날씨 아이콘"/>
+        
+        <div id="dis"></div>
+
+        <div id="maxmin">
+             <div id="max-temp">최고 기온 : - ℃</div>
+             <div id="min-temp">최저 기온 : - ℃</div>
+        </div>
+
+        <div class="weatherBox">
+            <div id="feels">체감 온도 : - ℃</div>
+            <div id="humidity">현재 습도 : - %</div>
+            <div id="wind">현재 풍속 : - m/s</div>
+       </div>
+
+  <div class="btn-container">
+        <button onclick="getWeather('Seoul')">서울</button>
+        <button onclick="getWeather('Ansan')">안산</button>
+        <button onclick="getWeather('Busan')">부산</button>
+        <button onclick="getWeather('Jeju')">제주</button>
+        <button onclick="getWeather('Tokyo')">도쿄</button>
+        <button onclick="getWeather('Beijing')">베이징</button>
+        <button onclick="getWeather('New York')">뉴욕</button>
+        <button onclick="getWeather('London')">런던</button>
+    </div>
+
+    <script>
+        let cityTitle = document.querySelector("#city-title")
+        let dis = document.querySelector("#dis")
+        let con = document.querySelector("#con")
+        let wind = document.querySelector("#wind")
+        let feels = document.querySelector("#feels")
+        let humidity = document.querySelector("#humidity")
+        let status = document.querySelector("#status")
+        let maxTempElement = document.querySelector("#max-temp")
+        let minTempElement = document.querySelector("#min-temp")
+        
+        
+        const API_KEY = 'bc69d7e340a50a6b00114302346dbd44'
+
+        const cityNames = {
+            'Seoul': '서울',
+            'Ansan': '안산',
+            'Busan': '부산',
+            'Jeju': '제주',
+            'Tokyo': '도쿄',
+            'Beijing': '베이징',
+            'New York': '뉴욕',
+            'London': '런던'
+        };
+
+         async function getWeather(cityname){
+            let res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityname}&appid=${API_KEY}&units=metric&lang=ko`)
+            let data = await res.json()
+
+            let koreanCityName = cityNames[cityname]
+            status.innerText = data.weather[0].description;
+
+            cityTitle.innerText = `${koreanCityName}의 날씨`
+            
+            dis.innerText = `${data.main.temp}℃`
+            
+            let icon = data.weather[0].icon
+            let iconUrl = `http://openweathermap.org/img/wn/${icon}@2x.png`
+            con.src = iconUrl
+            wind.innerText = `현재 풍속 : ${data.wind.speed} m/s`
+            feels.innerText = `체감 온도 : ${data.main.feels_like}℃`
+            humidity.innerText = `현재 습도 : ${data.main.humidity}%`
+             maxTempElement.innerText = `최고 : ${data.main.temp_max}℃`
+            minTempElement.innerText = `최저 : ${data.main.temp_min}℃`
+        }
+
+         getWeather('Seoul');
+    </script>
+</body>
+</html>
